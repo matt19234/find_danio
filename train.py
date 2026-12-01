@@ -1,6 +1,7 @@
 import argparse
 from ultralytics import YOLO
 import os
+import json
 import shutil
 
 parser = argparse.ArgumentParser()
@@ -8,6 +9,10 @@ parser.add_argument("base_model")
 parser.add_argument("data_path")
 parser.add_argument("model_path")
 args = parser.parse_args()
+
+print("Training Run:")
+for k, v in sorted(vars(args).items()):
+    print(f"  {k}: {v}")
 
 os.makedirs(os.path.dirname(args.model_path), exist_ok=True)
 

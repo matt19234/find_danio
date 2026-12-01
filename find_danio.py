@@ -7,6 +7,8 @@ from scipy.optimize import linear_sum_assignment
 from pathlib import Path
 import re
 import yaml
+import json
+import os
 from ultralytics.utils import DATASETS_DIR
 
 # Radius of rendered circles
@@ -22,10 +24,10 @@ MAX_ERROR = 10
 COLOURS = [
     (115, 158, 0),   # green
     (0, 159, 230),   # orange
-    (66, 228, 240),  # yellow
-    (167, 121, 204), # purple
     (233, 180, 86),  # light blue
+    (167, 121, 204), # purple
     (178, 114, 0),   # dark blue
+    (66, 228, 240),  # yellow
     (0, 94, 213),    # red
 ]
 
@@ -52,6 +54,10 @@ parser.add_argument(
     help="YOLO YAML: evaluate labeled frames from its test split",
 )
 args = parser.parse_args()
+
+print("Inference Run:")
+for k, v in sorted(vars(args).items()):
+    print(f"  {k}: {v}")
 
 model = YOLO(args.model_path)
 
@@ -82,6 +88,7 @@ else:
 if args.max_fish > len(COLOURS):
     raise ValueError(f"Please expand colour palette to support {args.max_fish} fish!")
 
+os.makedirs(os.path.dirname(args.output_video), exist_ok=True)
 out = cv2.VideoWriter(args.output_video, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
 
 def read_label_index(path):
